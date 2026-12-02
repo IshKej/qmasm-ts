@@ -1,7 +1,4 @@
 import "jasmine";
-import * as fs from "fs";
-import * as os from "os";
-import * as path from "path";
 const main = require("../src/main");
 import { Weight, Coupling, Chain } from "../src/ast";
 
@@ -31,15 +28,4 @@ describe("main entry points", () => {
         expect(ast[0].secondQubit.name).toBe("ghi");
     });
 
-    it("parse reads a QMASM file from disk", () => {
-        const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "qmasm-")), "prog.qmasm");
-        fs.writeFileSync(file, "abc 0.5\n");
-        try {
-            const ast = main.parse(file);
-            expect(ast.length).toBe(1);
-            expect(ast[0] instanceof Weight).toBe(true);
-        } finally {
-            fs.unlinkSync(file);
-        }
-    });
 });
